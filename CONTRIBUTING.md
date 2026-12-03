@@ -16,6 +16,10 @@ generated project does. When a change touches a workflow or the action versions 
 `make check-actions`, which checks that every pinned action version exists on GitHub and so needs network access.
 CI runs it on every push and pull request.
 
+`make tests` also builds the documentation of every fixture with `properdocs build --strict`. It builds them in one
+environment on the newest Python that every layout supports, read from the fixtures, whatever Python runs the suite.
+uv downloads that Python when it is missing.
+
 ## Commit message convention
 
 Commit messages follow conventions based on the [Angular
