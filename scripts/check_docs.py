@@ -1,7 +1,12 @@
-"""Build the documentation of every fixture under `tests/expected` in a shared environment."""
+"""Build the documentation of every fixture under `tests/expected` in a shared environment.
+
+The environment uses the newest Python every layout supports, read from the fixtures' `requires-python`, so a docs
+dependency that breaks on that version fails here whatever Python runs the gate.
+"""
 
 import hashlib
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -16,6 +21,8 @@ except ModuleNotFoundError:
 REPO = Path(__file__).resolve().parent.parent
 EXPECTED = REPO / 'tests' / 'expected'
 DOCS_INPUTS = ('properdocs.yml', 'docs', 'src', 'README.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'notebooks')
+
+UPPER_BOUND = re.compile(r'<\s*3\.(\d+)')
 
 INSTALL_UV = 'uv is required to provision the docs environment. Install it from https://docs.astral.sh/uv/.'
 
@@ -77,12 +84,36 @@ def collect_requirements(fixtures: list[Path]) -> list[str]:
     return list(requirements)
 
 
-def provision_environment(workdir: Path, requirements: list[str]) -> Path:
+def newest_common_python(fixtures: list[Path]) -> str:
+    """Find the newest Python minor version that every fixture supports.
+
+    Args:
+        fixtures: The fixture directories.
+
+    Returns:
+        The version, such as `3.14`, from the smallest exclusive upper bound across the fixtures' `requires-python`.
+    """
+    minors = []
+    for fixture in fixtures:
+        data = tomllib.loads((fixture / 'pyproject.toml').read_text(encoding='utf-8'))
+        requires = data.get('project', {}).get('requires-python', '')
+        match = UPPER_BOUND.search(requires)
+        if match is None:
+            sys.exit(
+                f'{fixture.name} declares requires-python = "{requires}", with no `<3.N` upper bound, so the docs '
+                'Python cannot be derived. Give every fixture an exclusive upper bound.',
+            )
+        minors.append(int(match.group(1)) - 1)
+    return f'3.{min(minors)}'
+
+
+def provision_environment(workdir: Path, requirements: list[str], python: str) -> Path:
     """Create one shared virtual environment holding the docs toolchain.
 
     Args:
         workdir: The temporary directory to create the environment in.
         requirements: The requirement strings to install.
+        python: The Python version to create the environment with.
 
     Returns:
         The environment's executables directory.
@@ -92,7 +123,7 @@ def provision_environment(workdir: Path, requirements: list[str]) -> Path:
         sys.exit(INSTALL_UV)
     venv = workdir / 'venv'
     for command in (
-        [uv, 'venv', str(venv)],
+        [uv, 'venv', '--python', python, str(venv)],
         [uv, 'pip', 'install', '--python', str(venv / 'bin' / 'python'), *requirements],
     ):
         result = subprocess.run(command, capture_output=True, text=True, check=False)
@@ -143,7 +174,9 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         workdir = Path(tmp)
         requirements = collect_requirements(fixtures)
-        venv_bin = provision_environment(workdir, requirements)
+        python = newest_common_python(fixtures)
+        print(f'docs environment: Python {python}')
+        venv_bin = provision_environment(workdir, requirements, python)
         for fixture in fixtures:
             key = digest_docs_inputs(fixture)
             if key in built:
