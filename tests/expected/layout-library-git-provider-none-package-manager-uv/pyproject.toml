@@ -35,7 +35,6 @@ dev = [
     "mkdocs-gen-files>=0.5.0",
     "mkdocs-literate-nav>=0.6.1",
     "mkdocs-material>=9.5.27",
-    "mkdocs-gallery>=0.10.1",
     "mkdocs-section-index>=0.3.9",
     "mkdocstrings[python]>=0.25.1",
     "markdown-callouts>=0.4.0",
@@ -94,7 +93,8 @@ select = ["C", "E", "F", "W", "B", "I", "D", "N", "UP", "YTT", "ANN", "S",
 "PTH", "PD", "PGH", "PL", "TRY", "RUF", "PLE", "PLR", "PLW", "TRY", "RUF"]
 
 [tool.ruff.lint.per-file-ignores]
-"docs/examples/*" = ["ANN", "D", "B018"]
+# Examples run cell by cell, like notebooks: printing shows output, and a cell imports what it needs.
+"docs/examples/*" = ["ANN", "D", "B018", "T201", "E402"]
 "docs/generated/*" = ["ANN", "D"]
 "test_*" = ["ANN"]
 
