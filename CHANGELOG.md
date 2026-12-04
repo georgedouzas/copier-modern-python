@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Docs
 
-- Update changelog for version 2.4.0 ([3874260](https://github.com/georgedouzas/copier-modern-python/commit/3874260bfb94721627b9410a9524d42b5e558794) by georgedouzas).
+- Update changelog for version 2.4.0 ([e8d757f](https://github.com/georgedouzas/copier-modern-python/commit/e8d757f7e32d0c96ffa882412e4062d1453c36ea) by georgedouzas).
 - Plan Python 3.15 support in every layout ([b4d39a4](https://github.com/georgedouzas/copier-modern-python/commit/b4d39a407c6186b5340f01a79061f3f2484d2c0e) by georgedouzas). Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - Archive the add-dead-code-check change ([14e4965](https://github.com/georgedouzas/copier-modern-python/commit/14e4965c98a62f4dd356db7d86ecf8bb978fd471) by georgedouzas). Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 - Archive the replace-docformatter change ([2af82d0](https://github.com/georgedouzas/copier-modern-python/commit/2af82d0f3f7866cd4594874f9a5a1821cbf335e5) by georgedouzas). Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
