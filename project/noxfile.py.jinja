@@ -127,10 +127,11 @@ def formatting(session: nox.Session, file: str) -> None:
     {% else -%}
     session.run('uv', 'sync', '--only-dev', '--active', external=True)
     {% endif -%}
+    # Docstrings first, so the code formatter has the last word on layout.
+    if arg in ['docstrings', 'all']:
+        session.run('pydocstringformatter', file)
     if arg in ['code', 'all']:
         session.run('black', file)
-    if arg in ['docstrings', 'all']:
-        session.run('docformatter', file)
 
 
 @nox.session(python=PYTHON_VERSIONS)
