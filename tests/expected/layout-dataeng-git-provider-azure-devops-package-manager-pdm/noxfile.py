@@ -104,10 +104,11 @@ def formatting(session: nox.Session, file: str) -> None:
     """
     arg = check_cli(session, ['all', 'code', 'docstrings'])
     session.run('pdm', 'install', '-dG', 'formatting', '--no-default', external=True)
+    # Docstrings first, so the code formatter has the last word on layout.
+    if arg in ['docstrings', 'all']:
+        session.run('pydocstringformatter', file)
     if arg in ['code', 'all']:
         session.run('black', file)
-    if arg in ['docstrings', 'all']:
-        session.run('docformatter', file)
 
 
 @nox.session(python=PYTHON_VERSIONS)

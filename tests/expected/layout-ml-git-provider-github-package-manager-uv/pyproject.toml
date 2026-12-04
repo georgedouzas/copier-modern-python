@@ -51,7 +51,7 @@ dev = [
     "pandas>=2.2.2",
     "mkdocs-jupyter>=0.26.3",
     "black>=24.4.2",
-    "docformatter>=1.7.5",
+    "pydocstringformatter>=1.0.0",
     "ruff>=0.5.0",
     "pip-audit>=2.7.3",
     "bandit[toml]>=1.7.5",
@@ -83,12 +83,12 @@ extend-exclude = "(tests/fixtures|docs/generated)"
 skip-string-normalization = true
 target-version = ["py311"]
 
-[tool.docformatter]
-in-place = true
-recursive = true
-close-quotes-on-newline = true
-wrap-descriptions = 120
-wrap-summaries = 120
+[tool.pydocstringformatter]
+write = true
+max-line-length = 120
+linewrap-full-docstring = true
+# Wrap a long summary as docformatter did, instead of cutting it mid-sentence into a summary and a body.
+split-summary-body = false
 
 [tool.ruff]
 extend-exclude = ["docs/generated"]
