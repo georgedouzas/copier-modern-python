@@ -6,6 +6,36 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 <!-- insertion marker -->
+## [2.4.0](https://github.com/georgedouzas/copier-modern-python/releases/tag/2.4.0) - 2026-12-04
+
+<small>[Compare with 2.3.0](https://github.com/georgedouzas/copier-modern-python/compare/2.3.0...2.4.0)</small>
+
+### Features
+
+- Report dead code with vulture in the checks of every layout ([325255b](https://github.com/georgedouzas/copier-modern-python/commit/325255b9dfdf73c5c24d1c1b65649f6fd4a5bad0) by georgedouzas). Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+### Bug Fixes
+
+- Format docstrings with pydocstringformatter instead of docformatter ([27ff81d](https://github.com/georgedouzas/copier-modern-python/commit/27ff81df79d0c2d31eb63ef39b018538132f27d6) by georgedouzas). Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Render the docs examples without mkdocs-gallery ([680cc5c](https://github.com/georgedouzas/copier-modern-python/commit/680cc5c4610e0b2c385e36f4722cd5edf0cf7ff9) by georgedouzas). Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+### Docs
+
+- Plan Python 3.15 support in every layout ([b4d39a4](https://github.com/georgedouzas/copier-modern-python/commit/b4d39a407c6186b5340f01a79061f3f2484d2c0e) by georgedouzas). Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Archive the add-dead-code-check change ([14e4965](https://github.com/georgedouzas/copier-modern-python/commit/14e4965c98a62f4dd356db7d86ecf8bb978fd471) by georgedouzas). Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Archive the replace-docformatter change ([2af82d0](https://github.com/georgedouzas/copier-modern-python/commit/2af82d0f3f7866cd4594874f9a5a1821cbf335e5) by georgedouzas). Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Archive the replace-mkdocs-gallery change ([6f93363](https://github.com/georgedouzas/copier-modern-python/commit/6f93363c7e1c71e80f0bb35021012f817475853f) by georgedouzas). Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+### Tests
+
+- Check that formatting leaves every layout unchanged ([b0bdf94](https://github.com/georgedouzas/copier-modern-python/commit/b0bdf946eaa9ac3ec0ea5396b7c89d15c6f7450e) by georgedouzas). Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+- Build the fixture docs on the newest Python every layout supports ([9ff485d](https://github.com/georgedouzas/copier-modern-python/commit/9ff485d8bdc676ac2fd74471008ca3d0627a6336) by georgedouzas). Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+### Chore
+
+- Bump https://github.com/astral-sh/ruff-pre-commit ([936a81c](https://github.com/georgedouzas/copier-modern-python/commit/936a81c5da060db831c0f37502d0c5c995c61a50) by dependabot[bot]). Signed-off-by: dependabot[bot] <support@github.com>
+- Bump astral-sh/setup-uv ([f79f2a3](https://github.com/georgedouzas/copier-modern-python/commit/f79f2a3dc4b05606d30d6c14ad665b6fb387047b) by dependabot[bot]). Signed-off-by: dependabot[bot] <support@github.com>
+
 ## [2.3.0](https://github.com/georgedouzas/copier-modern-python/releases/tag/2.3.0) - 2026-11-15
 
 <small>[Compare with 2.2.1](https://github.com/georgedouzas/copier-modern-python/compare/2.2.1...2.3.0)</small>
@@ -26,6 +56,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Docs
 
+- Update changelog for version 2.3.0 ([60926ef](https://github.com/georgedouzas/copier-modern-python/commit/60926efcc24618c3cefa9fa2d7c9f7c3bf074582) by georgedouzas).
 - Archive the harden-answers-and-tooling change ([40d479f](https://github.com/georgedouzas/copier-modern-python/commit/40d479ff4d227d8380d6042b118afdceee370875) by georgedouzas). Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 
 ### Tests
