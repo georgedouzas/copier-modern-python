@@ -125,6 +125,9 @@ def checks(session: nox.Session, file: str) -> None:
     session.run('pdm', 'install', '-dG', 'checks', '--no-default', external=True)
     if arg in ['quality', 'all']:
         session.run('ruff', 'check', file)
+        # Once over src and tests together, the paths in pyproject.toml, so uses across them count.
+        if file == 'src':
+            session.run('vulture')
     if arg in ['types', 'all']:
         session.run('mypy', file)
     if arg in ['security', 'all']:

@@ -59,6 +59,7 @@ dev = [
     "interrogate>=1.7.0",
     "pydoclint>=0.9.1",
     "deptry>=0.25.1",
+    "vulture>=2.16",
     "pytest>=8.2.2",
     "pytest-cov>=5.0.0",
     "pytest-randomly>=3.15.0",
@@ -122,6 +123,16 @@ style = "google"
 arg-type-hints-in-docstring = false
 check-return-types = false
 check-yield-types = false
+
+[tool.vulture]
+# One run over both trees, so a source name used only by a test is not reported. Names that a
+# framework calls by convention are declared here rather than suppressed inline.
+paths = ["src", "tests"]
+min_confidence = 60
+ignore_names = [
+    "TMP_DIR",
+    "FIXTURES_DIR",
+]
 
 [tool.bandit]
 # Read by the checks nox session, which passes `-c pyproject.toml`. B101 is the

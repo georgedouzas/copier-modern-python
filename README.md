@@ -72,7 +72,8 @@ Enforce consistent code style with [black](https://github.com/psf/black) for unc
 [pydocstringformatter](https://github.com/DanielNoord/pydocstringformatter) for PEP 257 compliant docstrings. [Ruff](https://github.com/astral-sh/ruff)
 provides extremely fast linting with hundreds of rules, replacing multiple toolsin a single, performant package.
 [interrogate](https://interrogate.readthedocs.io/en/latest/) ensures your code is properly documented by checking docstring
-coverage.
+coverage. [vulture](https://github.com/jendrikseipp/vulture) reports dead code: unused functions, classes, variables and
+imports across `src` and `tests`.
 
 ### Security & Safety
 
