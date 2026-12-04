@@ -172,6 +172,25 @@ teardown() {
     [ -f Dockerfile ]
 }
 
+@test "Formatting leaves every layout unchanged, including a docstring-only function before a call" {
+    command -v uv >/dev/null || skip "uv not installed"
+
+    for layout in library script service ml dataeng; do
+        cd "$TEST_DIR"
+        generate "proj-$layout" --data package_manager=uv --data project_layout="$layout"
+        cd "proj-$layout"
+        # The docformatter and black conflict from issue 21: black wants two blank lines before the call.
+        printf '"""Run the tool."""\n\n\ndef main() -> None:\n    """Run the tool."""\n\n\nmain()\n' > src/test_repo/entry.py
+        init_git
+
+        step uv run nox -s formatting
+        [ "$status" -eq 0 ]
+
+        step git diff --exit-code
+        [ "$status" -eq 0 ]
+    done
+}
+
 @test "Generated service layout installs, checks, tests and serves" {
     command -v pdm >/dev/null || skip "pdm not installed"
     command -v uv >/dev/null || skip "uv not installed (needed for nox venvs)"
